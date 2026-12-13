@@ -9,35 +9,57 @@
 <meta name="theme-color" content="#14110d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#14110d;--card:#1e1913;--line:#3a2f22;--gold:#f0b547;--gold2:#d98a1c;--text:#f3ece1;--muted:#b4a792}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:radial-gradient(ellipse at top,#2d2214 0%,var(--bg) 60%) no-repeat,var(--bg);
     color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
-  .wrap{max-width:460px;margin:0 auto;padding:40px 20px 36px;text-align:center}
-  .brand{font-family:Oswald,sans-serif;font-weight:600;font-size:40px;line-height:1;
-    background:linear-gradient(180deg,#ffd77e,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .bistro{font-family:Oswald,sans-serif;letter-spacing:10px;font-size:14px;margin-top:6px;padding-left:10px}
-  .script{font-family:"Great Vibes",cursive;font-size:44px;color:var(--gold);margin:22px 0 4px;line-height:1.1}
-  .sub{color:var(--muted);font-size:15px;margin-bottom:26px}
+  a{-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:480px;margin:0 auto;padding:32px 18px 36px;text-align:center}
+  .logo{display:block;width:170px;height:auto;margin:0 auto}
+  .script{font-family:"Great Vibes",cursive;font-size:40px;color:var(--gold);margin:18px 0 2px;line-height:1.1}
+  .sub{color:var(--muted);font-size:15px}
+
   h2{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;
-    font-size:15px;color:var(--muted);margin:30px 0 12px}
-  a.b{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;text-align:left}
-  a.b.main{background:linear-gradient(180deg,#ffd06a,var(--gold2));border:none;color:#1a1209}
-  a.b.main small{color:#4a3415}
-  a.b svg{width:28px;height:28px;flex:0 0 28px}
-  a.b span{flex:1;font-weight:600;font-size:16px}
-  a.b small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
-  a.b .arr{flex:0 0 auto;opacity:.6;font-size:20px}
-  .back{display:inline-block;margin-top:26px;color:var(--gold);font-size:14px;text-decoration:none}
-  footer{color:var(--muted);font-size:13px;margin-top:30px}
-  a.b:hover{border-color:var(--gold2)}
-  @media (min-width:760px){.wrap{max-width:520px;padding-top:70px}.brand{font-size:52px}}
+    font-size:15px;color:var(--gold);margin:30px 0 14px;display:flex;align-items:center;gap:12px}
+  h2::before,h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* Review cards */
+  .reviews{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .rv{flex:1 1 140px;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:10px;
+    text-decoration:none;color:#222;background:#fff;border-radius:18px;padding:20px 12px 16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .15s}
+  .rv:active,.rv:hover{transform:translateY(-2px)}
+  .rv svg{width:48px;height:48px}
+  .rv b{font-size:16px;font-weight:700}
+  .rv .stars{color:#fbbc04;font-size:18px;letter-spacing:2px;line-height:1}
+  .rv small{font-size:12px;color:#666}
+
+  /* Follow icons */
+  .social{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+  .so{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--text);
+    font-size:13px;font-weight:500;width:72px}
+  .so i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
+  .so:hover i,.so:active i{transform:scale(1.07)}
+  .so svg{width:32px;height:32px}
+  .fb i{background:#1877f2}
+  .ig i{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+  .tt i{background:#000;border:1px solid #333}
+  .map i{background:#fff}
+
+  /* Location bar */
+  .loc{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);text-align:left;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-top:4px}
+  .loc svg{width:28px;height:28px;flex:0 0 28px}
+  .loc span{flex:1;font-weight:600}
+  .loc small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+
+  .back{display:inline-block;margin-top:28px;color:var(--gold);font-size:15px;text-decoration:none}
+  footer{color:var(--muted);font-size:13px;margin-top:26px}
   footer .slogan{font-family:"Great Vibes",cursive;font-size:28px;color:var(--gold);margin-bottom:6px}
-  .logo{display:block;width:190px;height:auto;margin:0 auto 4px}
-  @media (min-width:760px){.logo{width:240px}}
+  @media (min-width:760px){.wrap{max-width:560px;padding-top:56px}.logo{width:220px}.script{font-size:48px}}
 </style>
 </head>
 <body>
@@ -47,33 +69,35 @@
   <div class="script">Thank you for dining with us!</div>
   <p class="sub">Your review means a lot to our small team.</p>
 
-  <h2>Leave a review</h2>
-  <a class="b main" data-link="google" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><path fill="#1a1209" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg>
-    <span>Review us on Google<small>Takes less than a minute</small></span><b class="arr">›</b>
-  </a>
-  <a class="b" data-link="tripadvisor" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><circle cx="7" cy="13" r="4" fill="none" stroke="#34e0a1" stroke-width="2"/><circle cx="17" cy="13" r="4" fill="none" stroke="#34e0a1" stroke-width="2"/><circle cx="7" cy="13" r="1.4" fill="#34e0a1"/><circle cx="17" cy="13" r="1.4" fill="#34e0a1"/><path d="M3 8.5C6 6.3 9 5.5 12 5.5s6 .8 9 3" fill="none" stroke="#34e0a1" stroke-width="2"/></svg>
-    <span>Review us on Tripadvisor</span><b class="arr">›</b>
-  </a>
-  <a class="b" data-link="facebookReview" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
-    <span>Recommend us on Facebook</span><b class="arr">›</b>
-  </a>
+  <!-- ===== REVIEWS ===== -->
+  <h2 data-group="reviews">Give us a review</h2>
+  <div class="reviews">
+    <a class="rv" data-link="googleReview" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      <b>Google</b>
+      <span class="stars">★★★★★</span>
+      <small>Review us on Google</small>
+    </a>
+    <a class="rv" data-link="facebookReview" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+      <b>Facebook</b>
+      <span class="stars">★★★★★</span>
+      <small>Recommend us on Facebook</small>
+    </a>
+  </div>
 
-  <h2>Follow us</h2>
-  <a class="b" data-link="instagram" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#e1306c" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#e1306c" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="#e1306c"/></svg>
-    <span>Instagram</span><b class="arr">›</b>
-  </a>
-  <a class="b" data-link="facebook" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><path fill="#1877f2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
-    <span>Facebook</span><b class="arr">›</b>
-  </a>
-  <a class="b" data-link="tiktok" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><path fill="#f3ece1" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg>
-    <span>TikTok</span><b class="arr">›</b>
-  </a>
+  <!-- ===== FOLLOW US ===== -->
+  <h2 data-group="social">Follow us</h2>
+  <div class="social">
+    <a class="so fb" data-link="facebook" target="_blank" rel="noopener"><i>
+      <svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></i>Facebook</a>
+    <a class="so ig" data-link="instagram" target="_blank" rel="noopener"><i>
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></i>Instagram</a>
+    <a class="so tt" data-link="tiktok" target="_blank" rel="noopener"><i>
+      <svg viewBox="0 0 24 24"><path fill="#25f4ee" d="M15.9 2.5h-3.1v12.7a2.7 2.7 0 1 1-1.9-2.6V9.4a5.9 5.9 0 1 0 5 5.8V8.7a7.4 7.4 0 0 0 4.1 1.3V6.9a4.3 4.3 0 0 1-4.1-4.4z" transform="translate(-.6 -.4)"/><path fill="#fe2c55" d="M15.9 2.5h-3.1v12.7a2.7 2.7 0 1 1-1.9-2.6V9.4a5.9 5.9 0 1 0 5 5.8V8.7a7.4 7.4 0 0 0 4.1 1.3V6.9a4.3 4.3 0 0 1-4.1-4.4z" transform="translate(.6 .4)"/><path fill="#fff" d="M15.9 2.5h-3.1v12.7a2.7 2.7 0 1 1-1.9-2.6V9.4a5.9 5.9 0 1 0 5 5.8V8.7a7.4 7.4 0 0 0 4.1 1.3V6.9a4.3 4.3 0 0 1-4.1-4.4z"/></svg></i>TikTok</a>
+    <a class="so map" data-link="location" target="_blank" rel="noopener"><i>
+      <svg viewBox="0 0 24 24"><path fill="#ea4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>Location</a>
+  </div>
 
   <a class="back" href="../menu/">← Back to the menu</a>
 
@@ -88,23 +112,23 @@
      Paste each link between the quotes.
      Any button left empty ("") is hidden automatically. */
   const LINKS = {
-    google:         "",   // Google Business Profile → "Ask for reviews" link
-    tripadvisor:    "",   // Tripadvisor review link
-    facebookReview: "",   // e.g. https://www.facebook.com/YourPage/reviews
-    instagram:      "",   // e.g. https://www.instagram.com/yourpage
-    facebook:       "",   // e.g. https://www.facebook.com/YourPage
-    tiktok:         ""    // e.g. https://www.tiktok.com/@yourpage
+    googleReview:   "https://maps.app.goo.gl/LrphWt5tAUGzkrWh6",  // better: direct "Ask for reviews" link from Google Business Profile
+    facebookReview: "https://www.facebook.com/share/1E1yp6emWP/", // better: https://www.facebook.com/YourPage/reviews
+    facebook:       "https://www.facebook.com/share/1E1yp6emWP/",
+    instagram:      "",   // e.g. https://www.instagram.com/yourusername
+    tiktok:         "https://www.tiktok.com/@three99bistro",
+    location:       "https://maps.app.goo.gl/LrphWt5tAUGzkrWh6"
   };
   /* =============================== */
 
   document.querySelectorAll('[data-link]').forEach(a => {
     const url = LINKS[a.dataset.link];
-    if (url) a.href = url; else a.style.display = 'none';
+    if (url) a.href = url; else a.remove();
   });
-  document.querySelectorAll('h2').forEach(h => {
-    let n = h.nextElementSibling, any = false;
-    while (n && n.tagName === 'A' && n.classList.contains('b')) { if (n.style.display !== 'none') any = true; n = n.nextElementSibling; }
-    if (!any) h.style.display = 'none';
+  // hide a heading if its group has no buttons left
+  document.querySelectorAll('h2[data-group]').forEach(h => {
+    const box = h.nextElementSibling;
+    if (box && !box.querySelector('a')) { h.remove(); box.remove(); }
   });
 </script>
 </body>
