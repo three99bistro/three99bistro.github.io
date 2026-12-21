@@ -137,6 +137,17 @@ var FESTIVALS = [
     var tag = document.querySelector('header .tag');          // menu page: after the tagline
     if (tag) tag.parentNode.insertBefore(g, tag.nextSibling);
     else logo.parentNode.insertBefore(g, logo.nextElementSibling);   // reviews page: after the logo
+
+     // shrink the greeting on narrow screens so the title and both icons stay on one line
+   var t = g.querySelector('.t');
+   var fit = function () {
+     t.style.fontSize = '';
+     var size = parseFloat(getComputedStyle(t).fontSize);
+     while (t.scrollWidth > g.clientWidth && size > 14) { size -= 1; t.style.fontSize = size + 'px'; }
+   };
+   fit();
+   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+   window.addEventListener('resize', fit);
   }
 
   // ---- falling particles ----
