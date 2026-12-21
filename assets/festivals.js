@@ -57,6 +57,7 @@ var FESTIVALS = [
   //   color: "#ffd54a", icon: "lantern", particles: "none", decor: "lanterns" },
 ];
 
+/* ===================== Nothing below needs editing ===================== */
 (function () {
   // ---- today's date (or a test date from ?date=) ----
   var now = new Date();
@@ -99,12 +100,10 @@ var FESTIVALS = [
     '.fx-lanterns svg:nth-child(2n){animation-delay:-1.5s}' +
     '@keyframes fx-sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}' +
     '.fx-greet{text-align:center;margin:12px 0 4px;overflow:hidden}' +
-    '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:clamp(24px,9vw,52px);line-height:1.15;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.25em;max-width:100%;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +    // '.fx-greet{text-align:center;margin:12px 0 4px}' +
-    // '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:40px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +
+    '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:min(clamp(22px,7.6vw,52px),6.5vh);line-height:1.15;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.25em;max-width:100%;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +
     '.fx-greet .s{font-size:14px;color:#e9d9a6;margin-top:4px;letter-spacing:.5px}' +
     '.fx-greet svg{width:.55em;height:.65em;flex:none}' +
-     // '.fx-greet svg{width:22px;height:26px;vertical-align:-3px;margin:0 6px}' +
-    // '@media (min-width:760px){.fx-greet .t{font-size:52px}}' +
+    '@media (max-width:759px),(max-height:900px){.fx-lights{gap:12px;margin-bottom:6px;padding-top:0}.fx-lights i{width:8px;height:12px;margin-top:10px}.fx-lights i::before{left:2px;width:4px;height:4px}.fx-lanterns{gap:16px;margin-bottom:4px}.fx-lanterns svg{width:22px;height:38px}.fx-greet{margin:6px 0 0}.fx-greet .s{font-size:12px;margin-top:2px}}' +
     '@media (prefers-reduced-motion:reduce){.fx-lights i,.fx-lanterns svg{animation:none}}';
   document.head.appendChild(css);
 
@@ -137,17 +136,16 @@ var FESTIVALS = [
     var tag = document.querySelector('header .tag');          // menu page: after the tagline
     if (tag) tag.parentNode.insertBefore(g, tag.nextSibling);
     else logo.parentNode.insertBefore(g, logo.nextElementSibling);   // reviews page: after the logo
-
-     // shrink the greeting on narrow screens so the title and both icons stay on one line
-   var t = g.querySelector('.t');
-   var fit = function () {
-     t.style.fontSize = '';
-     var size = parseFloat(getComputedStyle(t).fontSize);
-     while (t.scrollWidth > g.clientWidth && size > 14) { size -= 1; t.style.fontSize = size + 'px'; }
-   };
-   fit();
-   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-   window.addEventListener('resize', fit);
+    // shrink the greeting on narrow screens so the title and both icons stay on one line
+    var t = g.querySelector('.t');
+    var fit = function () {
+      t.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(t).fontSize);
+      while (t.scrollWidth > g.clientWidth && size > 14) { size -= 1; t.style.fontSize = size + 'px'; }
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
   }
 
   // ---- falling particles ----
