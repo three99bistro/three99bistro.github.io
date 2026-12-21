@@ -98,14 +98,12 @@ var FESTIVALS = [
     '.fx-lanterns svg{width:34px;height:58px;transform-origin:50% 0;animation:fx-sw 3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,200,80,.8))}' +
     '.fx-lanterns svg:nth-child(2n){animation-delay:-1.5s}' +
     '@keyframes fx-sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}' +
-    '.fx-greet{text-align:center;margin:12px 0 4px}' +
-    '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:40px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +
-    // '.fx-greet{text-align:center;margin:12px 0 4px}' +
+    '.fx-greet{text-align:center;margin:12px 0 4px;overflow:hidden}' +
+    '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:clamp(24px,9vw,52px);line-height:1.15;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.25em;max-width:100%;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +    // '.fx-greet{text-align:center;margin:12px 0 4px}' +
     // '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:40px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +
     '.fx-greet .s{font-size:14px;color:#e9d9a6;margin-top:4px;letter-spacing:.5px}' +
-    '.fx-greet svg{width:22px;height:26px;vertical-align:-3px;margin:0 6px}' +
-    '@media (min-width:760px){.fx-greet .t{font-size:52px}}' +
-    // '.fx-greet svg{width:22px;height:26px;vertical-align:-3px;margin:0 6px}' +
+    '.fx-greet svg{width:.55em;height:.65em;flex:none}' +
+     // '.fx-greet svg{width:22px;height:26px;vertical-align:-3px;margin:0 6px}' +
     // '@media (min-width:760px){.fx-greet .t{font-size:52px}}' +
     '@media (prefers-reduced-motion:reduce){.fx-lights i,.fx-lanterns svg{animation:none}}';
   document.head.appendChild(css);
