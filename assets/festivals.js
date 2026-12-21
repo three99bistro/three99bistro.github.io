@@ -100,9 +100,13 @@ var FESTIVALS = [
     '@keyframes fx-sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}' +
     '.fx-greet{text-align:center;margin:12px 0 4px}' +
     '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:40px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +
+    // '.fx-greet{text-align:center;margin:12px 0 4px}' +
+    // '.fx-greet .t{font-family:"Great Vibes",cursive;font-size:40px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +
     '.fx-greet .s{font-size:14px;color:#e9d9a6;margin-top:4px;letter-spacing:.5px}' +
     '.fx-greet svg{width:22px;height:26px;vertical-align:-3px;margin:0 6px}' +
     '@media (min-width:760px){.fx-greet .t{font-size:52px}}' +
+    // '.fx-greet svg{width:22px;height:26px;vertical-align:-3px;margin:0 6px}' +
+    // '@media (min-width:760px){.fx-greet .t{font-size:52px}}' +
     '@media (prefers-reduced-motion:reduce){.fx-lights i,.fx-lanterns svg{animation:none}}';
   document.head.appendChild(css);
 
