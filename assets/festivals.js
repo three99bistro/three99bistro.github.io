@@ -33,27 +33,30 @@
 
 var FESTIVALS = [
   // ---- Repeats every year (no need to touch) -------------------------
+   // ---- Add Sri Lankan festivals below this line ----------------------
   { name: "Christmas", from: "12-01", to: "12-31",
-    title: "Merry Christmas", subtitle: "සුබ නත්තලක් වේවා! · Happy New Year {next}",
+    title: "Merry Christmas", subtitle: "සුබ නත්තලක් වේවා!",
     color: "#ff6b5e", icon: "tree", particles: "snow", decor: "lights" },
 
   { name: "New Year", from: "01-01", to: "01-31",
     title: "Happy New Year {year}", subtitle: "සුබ නව වසරක් වේවා!",
     color: "#ffd54a", icon: "star", particles: "snow", decor: "lights" },
 
-  // ---- Add Sri Lankan festivals below this line ----------------------
-  // Fixed every year (example: Sinhala & Tamil New Year). Remove the // to switch it on.
-  // { name: "Avurudu", from: "04-10", to: "04-16",
-  //   title: "Happy Avurudu!", subtitle: "සුබ අලුත් අවුරුද්දක් වේවා!",
-  //   color: "#ffb347", icon: "lamp", particles: "petals", decor: "lights" },
+  { name: "Avurudu", from: "04-05", to: "04-25",
+    title: "Happy Avurudu!", subtitle: "සුබ අලුත් අවුරුද්දක් වේවා!",
+    color: "#ffb347", icon: "lamp", particles: "petals", decor: "lights" },
+
+   { name: "Vesak", from: "05-05", to: "05-25",
+    title: "Happy Vesak", subtitle: "සුබ වෙසක් මංගල්‍යයක් වේවා!",
+    color: "#ffd54a", icon: "lantern", particles: "none", decor: "lanterns" },
 
   // Moving every year (example: Vesak). Each year, look up the dates and add them.
+// this can use the variation dates for every year that change the festival dates
   // { name: "Vesak", byYear: { /* 2027: ["MM-DD", "MM-DD"], */ },
   //   title: "Happy Vesak", subtitle: "සුබ වෙසක් මංගල්‍යයක් වේවා!",
   //   color: "#ffd54a", icon: "lantern", particles: "none", decor: "lanterns" },
 ];
 
-/* ===================== Nothing below needs editing ===================== */
 (function () {
   // ---- today's date (or a test date from ?date=) ----
   var now = new Date();
